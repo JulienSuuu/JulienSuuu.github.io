@@ -16,7 +16,7 @@ export const PROJECTS = [
     role: 'Développeur solo',
     stack: ['Kotlin', 'Spring Boot', 'PostgreSQL', 'Hibernate', 'React', 'TypeScript', 'Docker', 'Flyway'],
     context: [
-      "Le jeu est né d'un projet universitaire de programmation orientée objet en Java, que j'ai ensuite continué en dehors des cours. Devenu un deck-building inspiré de Dominion, avec ses mécaniques de deck, pioches, défausses et points de victoire, le projet s'est enrichi de 10 extensions, dont une inédite conçue spécialement pour ce jeu. C'est mon premier gros projet mené en solo.",
+      "Le jeu est né d'un projet universitaire de programmation orientée objet en Java, que j'ai ensuite continué en dehors des cours. Il s'agit d'une représentation complète de Dominion sous forme de jeu vidéo, avec ses mécaniques de deck-building, de pioche, de défausse et de points de victoire. Le projet s'est enrichi de 10 extensions, dont une inédite conçue spécialement pour ce jeu. C'est mon premier gros projet mené en solo.",
       "À l'origine, le projet universitaire était divisé en deux parties : le back-end, que j'ai repris ensuite pour développer ma propre version en Kotlin, puis le front-end.",
       "Cette base Java a ensuite été migrée vers Kotlin pour profiter des coroutines et d'une généricité améliorée, avec un back-end Spring Boot adossé à PostgreSQL et Hibernate, et un front-end React et TypeScript. Le jeu est aujourd'hui jouable en multijoueur : plusieurs joueurs peuvent participer à une même partie via le serveur.",
     ],
@@ -59,7 +59,7 @@ export const PROJECTS = [
       period: 'April 2026 - September 2026',
       role: 'Solo developer',
       context: [
-        'The game began as a university object-oriented programming project in Java, which I continued independently. Inspired by Dominion, it grew into a deck-building game built around drawing cards, discarding, and victory points, with 10 expansions, including one created specifically for this game. It was my first major project developed solo.',
+        'The game began as a university object-oriented programming project in Java, which I continued independently. It is a complete video game adaptation of Dominion, including its deck-building, drawing, discarding, and victory-point mechanics. The project grew to include 10 expansions, including one created specifically for this game. It was my first major project developed solo.',
         'The original university project was split into two parts: a back end, which I later took forward to build my own version in Kotlin, followed by a front end.',
         'I later migrated the Java codebase to Kotlin to use coroutines and improved generics, with a Spring Boot back end using PostgreSQL and Hibernate and a React and TypeScript front end. The game now supports multiplayer, allowing several players to join the same game through the server.',
       ],
