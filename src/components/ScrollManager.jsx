@@ -1,20 +1,13 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
-// Scrolls to top on route change, or to the anchor when the path carries one.
+// Remonte en haut de page à chaque changement de route.
 export default function ScrollManager() {
-  const { pathname, hash } = useLocation()
+  const { pathname } = useLocation()
 
   useEffect(() => {
-    if (hash) {
-      const el = document.querySelector(hash)
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' })
-        return
-      }
-    }
     window.scrollTo(0, 0)
-  }, [pathname, hash])
+  }, [pathname])
 
   return null
 }

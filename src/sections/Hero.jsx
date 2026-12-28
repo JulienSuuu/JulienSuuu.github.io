@@ -24,7 +24,14 @@ export default function Hero() {
         </em>
       </Reveal>
       <Reveal className="hero-actions" style={{ transitionDelay: '340ms' }}>
-        <a href="#projects" className="btn-rune">
+        <a
+          href="#projects"
+          className="btn-rune"
+          onClick={(e) => {
+            e.preventDefault()
+            document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
+          }}
+        >
           Voir mes projets ↓
         </a>
         <Link to="/presentation" className="btn-rune btn-rune-ghost">
