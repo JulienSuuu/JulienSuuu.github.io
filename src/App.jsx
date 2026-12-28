@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import ScrollManager from './components/ScrollManager'
 import ScrollProgress from './components/ScrollProgress'
@@ -12,8 +12,23 @@ import Contact from './sections/Contact'
 
 const FantasyScene = lazy(() => import('./components/FantasyScene'))
 
+const getAvailableThemes = () => {
+  const month = new Date().getMonth()
+  const themes = ['dark', 'light', 'arcade']
+
+  if (month === 9) themes.push('halloween')
+  if (month === 11) themes.push('christmas')
+
+  return themes
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const availableThemes = getAvailableThemes()
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = window.localStorage.getItem('portfolio-theme')
+    return availableThemes.includes(savedTheme) ? savedTheme : 'dark'
+  })
   const closeMenu = () => setMenuOpen(false)
   const { pathname } = useLocation()
   const isDominionPage = pathname === '/projet/dominion'
@@ -22,17 +37,27 @@ export default function App() {
       ? 'active'
       : ''
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+  }, [theme])
+
   return (
     <>
       <Suspense fallback={null}>
-        <FantasyScene showCards={isDominionPage} />
+        <FantasyScene showCards={isDominionPage} theme={theme} />
       </Suspense>
       <ScrollProgress />
       <ScrollManager />
       <nav className="nav">
+        <div className="christmas-garland" aria-hidden="true" />
         <div className="nav-inner">
           <Link to="/" className="nav-logo" aria-label="Accueil">
-            <img src="/logo.svg" alt="" width="34" height="34" />
+            <img
+              src={theme === 'christmas' ? '/logo-christmas.svg' : '/logo.svg'}
+              alt=""
+              width="34"
+              height="34"
+            />
           </Link>
           <button
             type="button"
@@ -66,12 +91,33 @@ export default function App() {
                 Contact
               </Link>
             </li>
+            <li>
+              <div className="theme-picker">
+                <label htmlFor="theme-select">Thème</label>
+                <select
+                  id="theme-select"
+                  value={theme}
+                  onChange={(event) => {
+                    window.localStorage.setItem('portfolio-theme', event.target.value)
+                    setTheme(event.target.value)
+                  }}
+                >
+                  <option value="dark">Arcanes</option>
+                  <option value="light">Clair</option>
+                  <option value="arcade">Arcade</option>
+                  {availableThemes.includes('halloween') && (
+                    <option value="halloween">Halloween</option>
+                  )}
+                  {availableThemes.includes('christmas') && <option value="christmas">Noël</option>}
+                </select>
+              </div>
+            </li>
           </ul>
         </div>
       </nav>
       <main>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Home theme={theme} />} />
           <Route path="/presentation" element={<Presentation />} />
           <Route path="/a-propos" element={<About />} />
           <Route path="/competences" element={<Skills />} />

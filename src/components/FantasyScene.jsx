@@ -12,18 +12,27 @@ function detectWebGL() {
 }
 
 // A hand-drawn arcane circle: rings, radial ticks, rune strokes and a heptagram.
-function createRuneCircleTexture() {
+function createRuneCircleTexture(theme) {
   const size = 1024
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = size
   const ctx = canvas.getContext('2d')
   const cx = size / 2
-  const arcane = (a) => `rgba(167, 139, 250, ${a})`
+  const isChristmas = theme === 'christmas'
+  const isArcade = theme === 'arcade'
+  const arcane = (a) =>
+    isChristmas
+      ? `rgba(237, 204, 121, ${a})`
+      : isArcade
+        ? `rgba(73, 242, 228, ${a})`
+        : `rgba(167, 139, 250, ${a})`
+  const evergreen = (a) => `rgba(141, 187, 138, ${a})`
+  const berry = (a) => `rgba(201, 88, 69, ${a})`
 
-  const ring = (radius, alpha, width = 2, dash = null) => {
+  const ring = (radius, alpha, width = 2, dash = null, color = arcane(alpha)) => {
     ctx.beginPath()
     ctx.setLineDash(dash || [])
-    ctx.strokeStyle = arcane(alpha)
+    ctx.strokeStyle = color
     ctx.lineWidth = width
     ctx.arc(cx, cx, radius, 0, Math.PI * 2)
     ctx.stroke()
@@ -35,6 +44,7 @@ function createRuneCircleTexture() {
   ring(360, 0.75, 1.5, [4, 12])
   ring(300, 0.6, 2)
   ring(210, 0.5, 1.5)
+  if (isChristmas) ring(420, 0.8, 2, [3, 10], evergreen(0.8))
 
   // radial ticks
   for (let i = 0; i < 72; i++) {
@@ -43,49 +53,109 @@ function createRuneCircleTexture() {
     const r1 = 372
     const r2 = long ? 398 : 386
     ctx.beginPath()
-    ctx.strokeStyle = arcane(long ? 0.8 : 0.45)
+    ctx.strokeStyle = isChristmas && long ? evergreen(0.85) : arcane(long ? 0.8 : 0.45)
     ctx.lineWidth = long ? 2.5 : 1.5
     ctx.moveTo(cx + Math.cos(a) * r1, cx + Math.sin(a) * r1)
     ctx.lineTo(cx + Math.cos(a) * r2, cx + Math.sin(a) * r2)
     ctx.stroke()
   }
 
-  // runic glyphs around the band
+  if (isChristmas) {
+    const ornamentColors = [berry(0.9), arcane(0.95), evergreen(0.9)]
+    for (let i = 0; i < 18; i++) {
+      const a = (i / 18) * Math.PI * 2
+      ctx.beginPath()
+      ctx.fillStyle = ornamentColors[i % ornamentColors.length]
+      ctx.arc(cx + Math.cos(a) * 430, cx + Math.sin(a) * 430, 5, 0, Math.PI * 2)
+      ctx.fill()
+    }
+  }
+
+  // seasonal snowflakes or runic glyphs around the band
   for (let i = 0; i < 28; i++) {
     const a = (i / 28) * Math.PI * 2
     const r = 336
     ctx.save()
     ctx.translate(cx + Math.cos(a) * r, cx + Math.sin(a) * r)
     ctx.rotate(a + Math.PI / 2)
-    ctx.strokeStyle = arcane(0.75)
-    ctx.lineWidth = 3
-    const strokes = 2 + Math.floor(Math.random() * 3)
-    for (let s = 0; s < strokes; s++) {
+    if (isChristmas) {
+      ctx.strokeStyle = [evergreen(0.9), arcane(0.95), berry(0.9)][i % 3]
+      ctx.lineWidth = 2.5
+      for (let arm = 0; arm < 6; arm++) {
+      ctx.save()
+      ctx.rotate((arm * Math.PI) / 3)
+      ctx.beginPath()
+      ctx.moveTo(0, 0)
+      ctx.lineTo(0, -13)
+      ctx.moveTo(0, -7)
+      ctx.lineTo(-4, -11)
+      ctx.moveTo(0, -7)
+      ctx.lineTo(4, -11)
+      ctx.stroke()
+      ctx.restore()
+      }
+    } else {
+      ctx.strokeStyle = arcane(0.75)
+      ctx.lineWidth = 3
+      const strokes = 2 + Math.floor(Math.random() * 3)
+      for (let s = 0; s < strokes; s++) {
       ctx.beginPath()
       ctx.moveTo(-8 + Math.random() * 16, -12 + Math.random() * 8)
       ctx.lineTo(-8 + Math.random() * 16, 4 + Math.random() * 8)
       ctx.stroke()
+      }
     }
     ctx.restore()
   }
 
-  // heptagram {7/3} in the center
-  const points = []
-  for (let i = 0; i < 7; i++) {
-    const a = (i / 7) * Math.PI * 2 - Math.PI / 2
-    points.push([cx + Math.cos(a) * 195, cx + Math.sin(a) * 195])
+  if (isChristmas) {
+    for (let arm = 0; arm < 6; arm++) {
+      ctx.save()
+      ctx.translate(cx, cx)
+      ctx.rotate((arm * Math.PI) / 3)
+      ctx.strokeStyle = arm % 2 === 0 ? arcane(0.9) : evergreen(0.9)
+      ctx.lineWidth = 5
+      ctx.lineCap = 'round'
+      ctx.beginPath()
+      ctx.moveTo(0, 0)
+      ctx.lineTo(0, -185)
+      ctx.moveTo(0, -118)
+      ctx.lineTo(-32, -150)
+      ctx.moveTo(0, -118)
+      ctx.lineTo(32, -150)
+      ctx.moveTo(0, -153)
+      ctx.lineTo(-20, -173)
+      ctx.moveTo(0, -153)
+      ctx.lineTo(20, -173)
+      ctx.stroke()
+      ctx.restore()
+    }
+    ctx.beginPath()
+    ctx.fillStyle = berry(0.95)
+    ctx.arc(cx, cx, 24, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = arcane(0.95)
+    ctx.lineWidth = 4
+    ctx.stroke()
+  } else {
+    // heptagram {7/3} in the center
+    const points = []
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2 - Math.PI / 2
+      points.push([cx + Math.cos(a) * 195, cx + Math.sin(a) * 195])
+    }
+    ctx.beginPath()
+    ctx.strokeStyle = arcane(0.55)
+    ctx.lineWidth = 1.8
+    let idx = 0
+    for (let i = 0; i <= 7; i++) {
+      const [x, y] = points[idx % 7]
+      if (i === 0) ctx.moveTo(x, y)
+      else ctx.lineTo(x, y)
+      idx += 3
+    }
+    ctx.stroke()
   }
-  ctx.beginPath()
-  ctx.strokeStyle = arcane(0.55)
-  ctx.lineWidth = 1.8
-  let idx = 0
-  for (let i = 0; i <= 7; i++) {
-    const [x, y] = points[idx % 7]
-    if (i === 0) ctx.moveTo(x, y)
-    else ctx.lineTo(x, y)
-    idx += 3
-  }
-  ctx.stroke()
 
   const texture = new THREE.CanvasTexture(canvas)
   texture.colorSpace = THREE.SRGBColorSpace
@@ -93,12 +163,13 @@ function createRuneCircleTexture() {
 }
 
 // A procedural rune glyph for floating 3D sprites.
-function createRuneSpriteTexture() {
+function createRuneSpriteTexture(theme) {
   const size = 128
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = size
   const ctx = canvas.getContext('2d')
-  ctx.strokeStyle = 'rgba(196, 181, 253, 0.95)'
+  ctx.strokeStyle =
+    theme === 'arcade' ? 'rgba(73, 242, 228, 0.95)' : 'rgba(196, 181, 253, 0.95)'
   ctx.lineWidth = 6
   ctx.lineCap = 'round'
   const cx = size / 2
@@ -122,6 +193,41 @@ function createRuneSpriteTexture() {
     ctx.moveTo(40 + Math.random() * 20, 36 + Math.random() * 20)
     ctx.lineTo(72 + Math.random() * 20, 76 + Math.random() * 20)
     ctx.stroke()
+  }
+
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.colorSpace = THREE.SRGBColorSpace
+  return texture
+}
+
+function createSnowflakeTexture() {
+  const size = 128
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = size
+  const ctx = canvas.getContext('2d')
+  ctx.translate(size / 2, size / 2)
+  ctx.strokeStyle = 'rgba(245, 248, 255, 0.95)'
+  ctx.lineWidth = 5
+  ctx.lineCap = 'round'
+  ctx.shadowColor = '#d9edff'
+  ctx.shadowBlur = 10
+
+  for (let i = 0; i < 6; i++) {
+    ctx.save()
+    ctx.rotate((i * Math.PI) / 3)
+    ctx.beginPath()
+    ctx.moveTo(0, 0)
+    ctx.lineTo(0, -48)
+    ctx.moveTo(0, -30)
+    ctx.lineTo(-11, -40)
+    ctx.moveTo(0, -30)
+    ctx.lineTo(11, -40)
+    ctx.moveTo(0, -40)
+    ctx.lineTo(-7, -47)
+    ctx.moveTo(0, -40)
+    ctx.lineTo(7, -47)
+    ctx.stroke()
+    ctx.restore()
   }
 
   const texture = new THREE.CanvasTexture(canvas)
@@ -160,7 +266,7 @@ function makeEmbers({ count, spread, color, size, opacity }) {
   return { points, data, geometry, material }
 }
 
-export default function FantasyScene({ showCards = false }) {
+export default function FantasyScene({ showCards = false, theme = 'dark' }) {
   const mountRef = useRef(null)
   const [webglSupported] = useState(detectWebGL)
 
@@ -173,8 +279,14 @@ export default function FantasyScene({ showCards = false }) {
     let dispose = () => {}
 
     try {
+      const isChristmas = theme === 'christmas'
+      const isArcade = theme === 'arcade'
       const scene = new THREE.Scene()
-      scene.fog = new THREE.Fog(0x0a0812, 9, 18)
+      scene.fog = new THREE.Fog(
+        isChristmas ? 0x09150f : isArcade ? 0x080a18 : 0x0a0812,
+        9,
+        18,
+      )
 
       const camera = new THREE.PerspectiveCamera(
         55,
@@ -191,7 +303,7 @@ export default function FantasyScene({ showCards = false }) {
       mount.appendChild(renderer.domElement)
 
       // arcane circles, slowly counter-rotating
-      const circleTexture = createRuneCircleTexture()
+      const circleTexture = createRuneCircleTexture(theme)
       const circleGroup = new THREE.Group()
       circleGroup.position.set(0, 0.8, -3.5)
       scene.add(circleGroup)
@@ -221,36 +333,41 @@ export default function FantasyScene({ showCards = false }) {
       circleB.position.z = -1.5
       circleGroup.add(circleB)
 
-      // rising embers
-      const embersA = makeEmbers({
-        count: 220,
-        spread: { x: 30, y: 18, z: 8 },
-        color: 0xa78bfa,
-        size: 0.09,
-        opacity: 0.7,
-      })
-      const embersB = makeEmbers({
-        count: 80,
-        spread: { x: 26, y: 16, z: 6 },
-        color: 0x6d5bd0,
-        size: 0.16,
-        opacity: 0.28,
-      })
-      // cyan arcane sparkles
-      const embersC = makeEmbers({
-        count: 60,
-        spread: { x: 24, y: 16, z: 6 },
-        color: 0x7dd3fc,
-        size: 0.06,
-        opacity: 0.55,
-      })
-      scene.add(embersA.points, embersB.points, embersC.points)
+      const emberLayers = isChristmas
+        ? []
+        : [
+            makeEmbers({
+              count: 220,
+              spread: { x: 30, y: 18, z: 8 },
+              color: isArcade ? 0x49f2e4 : 0xa78bfa,
+              size: 0.09,
+              opacity: 0.7,
+            }),
+            makeEmbers({
+              count: 80,
+              spread: { x: 26, y: 16, z: 6 },
+              color: isArcade ? 0xff55cf : 0x6d5bd0,
+              size: 0.16,
+              opacity: 0.28,
+            }),
+            makeEmbers({
+              count: 60,
+              spread: { x: 24, y: 16, z: 6 },
+              color: isArcade ? 0x7867ff : 0x7dd3fc,
+              size: 0.06,
+              opacity: 0.55,
+            }),
+          ]
+      scene.add(...emberLayers.map((embers) => embers.points))
 
-      // floating rune glyphs, drifting and slowly turning
+      // Christmas snow falls while rune glyphs drift in the other themes.
       const floatSprites = []
-      for (let i = 0; i < 8; i++) {
-        const texture = createRuneSpriteTexture()
-        const baseOpacity = 0.3 + Math.random() * 0.25
+      const spriteCount = isChristmas ? 42 : 8
+      for (let i = 0; i < spriteCount; i++) {
+        const texture = isChristmas
+          ? createSnowflakeTexture()
+          : createRuneSpriteTexture(theme)
+        const baseOpacity = isChristmas ? 0.45 + Math.random() * 0.4 : 0.3 + Math.random() * 0.25
         const material = new THREE.SpriteMaterial({
           map: texture,
           transparent: true,
@@ -260,11 +377,11 @@ export default function FantasyScene({ showCards = false }) {
           fog: false,
         })
         const sprite = new THREE.Sprite(material)
-        const scale = 0.5 + Math.random() * 0.5
+        const scale = isChristmas ? 0.18 + Math.random() * 0.24 : 0.5 + Math.random() * 0.5
         sprite.scale.set(scale, scale, 1)
         sprite.position.set(
-          (Math.random() - 0.5) * 18,
-          (Math.random() - 0.5) * 12,
+          (Math.random() - 0.5) * (isChristmas ? 22 : 18),
+          (Math.random() - 0.5) * (isChristmas ? 16 : 12),
           -2 + Math.random() * 4,
         )
         scene.add(sprite)
@@ -274,6 +391,8 @@ export default function FantasyScene({ showCards = false }) {
           texture,
           baseOpacity,
           phase: Math.random() * Math.PI * 2,
+          fall: 0.25 + Math.random() * 0.55,
+          drift: 0.08 + Math.random() * 0.2,
           rise: 0.1 + Math.random() * 0.2,
           spin: (Math.random() - 0.5) * 0.4,
         })
@@ -345,7 +464,6 @@ export default function FantasyScene({ showCards = false }) {
       window.addEventListener('scroll', onScroll, { passive: true })
 
       const clock = new THREE.Clock()
-      const emberLayers = [embersA, embersB, embersC]
 
       function stepEmbers(embers, dt, t) {
         const positions = embers.geometry.attributes.position
@@ -372,8 +490,14 @@ export default function FantasyScene({ showCards = false }) {
         for (const embers of emberLayers) stepEmbers(embers, dt, t)
 
         for (const r of floatSprites) {
-          r.sprite.position.y += r.rise * dt
-          if (r.sprite.position.y > 7) r.sprite.position.y = -7
+          if (isChristmas) {
+            r.sprite.position.y -= r.fall * dt
+            r.sprite.position.x += Math.sin(t * 0.7 + r.phase) * r.drift * dt
+            if (r.sprite.position.y < -7) r.sprite.position.y = 7
+          } else {
+            r.sprite.position.y += r.rise * dt
+            if (r.sprite.position.y > 7) r.sprite.position.y = -7
+          }
           r.material.rotation += r.spin * dt
           r.material.opacity =
             r.baseOpacity * (0.7 + 0.3 * Math.sin(t * 1.5 + r.phase))
@@ -418,12 +542,10 @@ export default function FantasyScene({ showCards = false }) {
         }
         renderer.dispose()
         circleTexture.dispose()
-        embersA.geometry.dispose()
-        embersA.material.dispose()
-        embersB.geometry.dispose()
-        embersB.material.dispose()
-        embersC.geometry.dispose()
-        embersC.material.dispose()
+        for (const embers of emberLayers) {
+          embers.geometry.dispose()
+          embers.material.dispose()
+        }
         circleMatA.dispose()
         circleMatB.dispose()
         circleA.geometry.dispose()
@@ -443,7 +565,7 @@ export default function FantasyScene({ showCards = false }) {
     }
 
     return () => dispose()
-  }, [webglSupported, showCards])
+  }, [webglSupported, showCards, theme])
 
   if (!webglSupported) return null
 

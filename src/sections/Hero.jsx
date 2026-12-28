@@ -1,11 +1,17 @@
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 
-export default function Hero() {
+export default function Hero({ theme }) {
   return (
     <section className="hero" id="home">
       <Reveal>
-        <img className="hero-emblem" src="/logo.svg" alt="Emblème du portfolio" width="72" height="72" />
+        <img
+          className="hero-emblem"
+          src={theme === 'christmas' ? '/logo-christmas.svg' : '/logo.svg'}
+          alt="Emblème du portfolio"
+          width="72"
+          height="72"
+        />
         <p className="kicker">· Portfolio · BUT Informatique ·</p>
       </Reveal>
       <Reveal as="h1" className="hero-title" style={{ transitionDelay: '100ms' }}>

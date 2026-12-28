@@ -2,6 +2,7 @@
 
 :root {
   --bg: #0a0812;
+  --bg-glow: #171126;
   --ink: #e8e6f2;
   --ink-soft: #c9c4dd;
   --dim: #9a96b0;
@@ -10,9 +11,66 @@
   --arcane-line: rgba(167, 139, 250, 0.45);
   --arcane-soft: rgba(167, 139, 250, 0.16);
   --panel: rgba(18, 14, 30, 0.72);
+  --nav-bg: rgba(10, 8, 18, 0.78);
   --serif: 'EB Garamond', Georgia, serif;
   --display: 'Cinzel', 'Times New Roman', serif;
   --rune-font: 'Segoe UI Historic', 'Noto Sans Runic', 'Segoe UI Symbol', sans-serif;
+}
+
+:root[data-theme='light'] {
+  --bg: #f5f2eb;
+  --bg-glow: #fffdf8;
+  --ink: #282432;
+  --ink-soft: #494454;
+  --dim: #716b7a;
+  --arcane: #7051a6;
+  --arcane-bright: #583b8b;
+  --arcane-line: rgba(91, 65, 137, 0.42);
+  --arcane-soft: rgba(91, 65, 137, 0.15);
+  --panel: rgba(255, 253, 248, 0.82);
+  --nav-bg: rgba(245, 242, 235, 0.88);
+}
+
+:root[data-theme='christmas'] {
+  --bg: #09150f;
+  --bg-glow: #183323;
+  --ink: #f1eee4;
+  --ink-soft: #d7ddcf;
+  --dim: #a4b39f;
+  --arcane: #c95845;
+  --arcane-bright: #edcc79;
+  --arcane-line: rgba(237, 204, 121, 0.48);
+  --arcane-soft: rgba(237, 204, 121, 0.17);
+  --panel: rgba(13, 31, 21, 0.8);
+  --nav-bg: rgba(9, 21, 15, 0.84);
+}
+
+:root[data-theme='halloween'] {
+  --bg: #100b16;
+  --bg-glow: #29152a;
+  --ink: #f0e8ed;
+  --ink-soft: #d6c6d5;
+  --dim: #ae98ad;
+  --arcane: #e47b32;
+  --arcane-bright: #f3a34f;
+  --arcane-line: rgba(228, 123, 50, 0.48);
+  --arcane-soft: rgba(228, 123, 50, 0.17);
+  --panel: rgba(29, 15, 31, 0.8);
+  --nav-bg: rgba(16, 11, 22, 0.84);
+}
+
+:root[data-theme='arcade'] {
+  --bg: #080a18;
+  --bg-glow: #111b3a;
+  --ink: #f3f5ff;
+  --ink-soft: #c2c9e8;
+  --dim: #8a94c4;
+  --arcane: #49f2e4;
+  --arcane-bright: #ff55cf;
+  --arcane-line: rgba(73, 242, 228, 0.46);
+  --arcane-soft: rgba(73, 242, 228, 0.16);
+  --panel: rgba(11, 14, 34, 0.82);
+  --nav-bg: rgba(8, 10, 24, 0.92);
 }
 
 * {
@@ -24,7 +82,7 @@
 html {
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: #6d5bd0 var(--bg);
+  scrollbar-color: var(--arcane) var(--bg);
 }
 
 /* Scrollbar stylisée (Chrome, Edge, Safari) */
@@ -38,7 +96,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #6d5bd0, var(--arcane));
+  background: linear-gradient(180deg, var(--arcane), var(--arcane-bright));
   border: 3px solid var(--bg);
   border-radius: 6px;
 }
@@ -49,7 +107,7 @@ html {
 
 body {
   background:
-    radial-gradient(ellipse at 50% 0%, #171126 0%, var(--bg) 58%),
+    radial-gradient(ellipse at 50% 0%, var(--bg-glow) 0%, var(--bg) 58%),
     var(--bg);
   color: var(--ink);
   font-family: var(--serif);
@@ -57,6 +115,24 @@ body {
   line-height: 1.7;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme='arcade'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    rgba(73, 242, 228, 0.045) 4px
+  );
+}
+
+:root[data-theme='arcade'] .hero-title {
+  text-shadow: 0 0 24px rgba(73, 242, 228, 0.28), 0 0 54px rgba(255, 85, 207, 0.2);
 }
 
 /* three.js realm: fixed behind everything */
@@ -228,11 +304,29 @@ a {
   top: 0;
   z-index: 10;
   backdrop-filter: blur(10px);
-  background: rgba(10, 8, 18, 0.78);
+  background: var(--nav-bg);
   border-bottom: 1px solid var(--arcane-soft);
 }
 
+.christmas-garland {
+  display: none;
+}
+
+:root[data-theme='christmas'] .christmas-garland {
+  display: block;
+  position: absolute;
+  top: calc(100% - 11px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: 60px;
+  pointer-events: none;
+  background: url('/christmas-garland.svg') left top / 393px 60px repeat-x;
+}
+
 .nav-inner {
+  position: relative;
+  z-index: 21;
   max-width: 920px;
   margin: 0 auto;
   padding: 16px 28px;
@@ -284,6 +378,39 @@ a {
 .nav-links a.active {
   color: var(--arcane-bright);
   border-bottom-color: var(--arcane);
+}
+
+.theme-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dim);
+  font-family: var(--display);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.theme-picker select {
+  max-width: 120px;
+  padding: 7px 24px 7px 9px;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  background: var(--panel);
+  border: 1px solid var(--arcane-line);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.theme-picker select:focus-visible {
+  outline: 2px solid var(--arcane-bright);
+  outline-offset: 2px;
+}
+
+.theme-picker option {
+  color: var(--ink);
+  background: var(--bg);
 }
 
 /* Burger : caché sur desktop */
@@ -1173,7 +1300,7 @@ footer {
     right: 0;
     flex-direction: column;
     gap: 0;
-    background: rgba(10, 8, 18, 0.97);
+    background: var(--nav-bg);
     border-bottom: 1px solid var(--arcane-line);
     padding: 6px 0;
   }
@@ -1193,6 +1320,10 @@ footer {
   .nav-links a {
     display: block;
     padding: 16px 28px;
+  }
+
+  .theme-picker {
+    padding: 14px 28px;
   }
 
   .about-grid {
