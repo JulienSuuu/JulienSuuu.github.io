@@ -16,7 +16,8 @@ export const PROJECTS = [
     role: 'Développeur solo',
     stack: ['Kotlin', 'Spring Boot', 'PostgreSQL', 'Hibernate', 'React', 'TypeScript', 'Docker', 'Flyway'],
     context: [
-      "Le jeu est né d'un projet universitaire de programmation orientée objet en Java, que j'ai ensuite continué en dehors des cours. Devenu un deck-building inspiré de Dominion, avec ses mécaniques de deck, pioches, défausses et points de victoire, le projet s'est enrichi de 10 extensions, dont une inédite conçue spécialement pour ce jeu.",
+      "Le jeu est né d'un projet universitaire de programmation orientée objet en Java, que j'ai ensuite continué en dehors des cours. Devenu un deck-building inspiré de Dominion, avec ses mécaniques de deck, pioches, défausses et points de victoire, le projet s'est enrichi de 10 extensions, dont une inédite conçue spécialement pour ce jeu. C'est mon premier gros projet mené en solo.",
+      "À l'origine, le projet universitaire était divisé en deux parties : le back-end, que j'ai repris ensuite pour développer ma propre version en Kotlin, puis le front-end.",
       "Cette base Java a ensuite été migrée vers Kotlin pour profiter des coroutines et d'une généricité améliorée, avec un back-end Spring Boot adossé à PostgreSQL et Hibernate, et un front-end React et TypeScript. Le jeu est aujourd'hui jouable en multijoueur : plusieurs joueurs peuvent participer à une même partie via le serveur.",
     ],
     learnings: [
@@ -58,7 +59,8 @@ export const PROJECTS = [
       period: 'April 2026 - September 2026',
       role: 'Solo developer',
       context: [
-        'The game began as a university object-oriented programming project in Java, which I continued independently. Inspired by Dominion, it grew into a deck-building game built around drawing cards, discarding, and victory points, with 10 expansions, including one created specifically for this game.',
+        'The game began as a university object-oriented programming project in Java, which I continued independently. Inspired by Dominion, it grew into a deck-building game built around drawing cards, discarding, and victory points, with 10 expansions, including one created specifically for this game. It was my first major project developed solo.',
+        'The original university project was split into two parts: a back end, which I later took forward to build my own version in Kotlin, followed by a front end.',
         'I later migrated the Java codebase to Kotlin to use coroutines and improved generics, with a Spring Boot back end using PostgreSQL and Hibernate and a React and TypeScript front end. The game now supports multiplayer, allowing several players to join the same game through the server.',
       ],
       learnings: [
@@ -115,7 +117,7 @@ export const PROJECTS = [
     role: 'Scrum master & développeur',
     stack: ['PHP natif', 'MVC', 'JavaScript', 'PostgreSQL', 'Docker', 'Git', 'Trello'],
     context: [
-      "Dans le cadre d'un projet universitaire de deuxième année de BUT Informatique, notre équipe de 6 étudiants a développé un site pour un client institutionnel : l'IUT. Le projet a suivi une méthode Agile, structurée en 4 sprints de 3 semaines avec des reviews à chaque itération.",
+      "Dans le cadre d'un projet universitaire de deuxième année de BUT Informatique, notre équipe de 6 étudiants a développé un site pour un client institutionnel : l'IUT. C'était mon premier projet de grande ampleur mené au sein d'une équipe nombreuse. Le projet a suivi une méthode Agile, structurée en 4 sprints de 3 semaines avec des reviews à chaque itération.",
       "Le site s'adresse aux anciens étudiants de l'IUT et centralise leurs données et leurs parcours. Les alumni peuvent y proposer des offres (stages, alternances, emplois) que les départements et le PREA peuvent consulter et récupérer ; le PREA ou les départements peuvent également y proposer des événements.",
       "J'y ai tenu le rôle de scrum master : animation des daily meetings et suivi de la charte avec graphe burndown.",
     ],
@@ -159,7 +161,7 @@ export const PROJECTS = [
       period: 'October 2026 - February 2027',
       role: 'Scrum Master & Developer',
       context: [
-        'As part of a second-year university project in computer science, our team of six students built a website for an institutional client, the IUT. We followed an Agile process with four three-week sprints and a review at the end of each iteration.',
+        'As part of a second-year university project in computer science, our team of six students built a website for an institutional client, the IUT. It was my first major project in a large team. We followed an Agile process with four three-week sprints and a review at the end of each iteration.',
         'The site is for former IUT students and brings together their information and career paths. Alumni can post internship, work-study, and job listings for departments and the PREA to browse; the PREA and departments can also post events.',
         'I served as Scrum Master, running daily meetings and tracking the project charter with a burndown chart.',
       ],
