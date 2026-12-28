@@ -12,7 +12,7 @@ export const PROJECTS = [
     title: 'Dominion',
     tagline: 'Jeu de deck-building solo et multijoueur',
     summary: "Deck-building solo et multijoueur, né d'un projet universitaire Java et continué en solo : 10 extensions dont une inédite.",
-    period: '2025',
+    period: 'Avril 2026 - Septembre 2026',
     role: 'Développeur solo',
     stack: ['Kotlin', 'Spring Boot', 'PostgreSQL', 'Hibernate', 'React', 'TypeScript', 'Docker', 'Flyway'],
     context: [
@@ -55,7 +55,7 @@ export const PROJECTS = [
       tagline: 'Single-player and multiplayer deck-building game',
       summary:
         'A solo and multiplayer deck-building game that grew from a university Java project, continued independently with 10 expansions, including one original set.',
-      period: '2025',
+      period: 'April 2026 - September 2026',
       role: 'Solo developer',
       context: [
         'The game began as a university object-oriented programming project in Java, which I continued independently. Inspired by Dominion, it grew into a deck-building game built around drawing cards, discarding, and victory points, with 10 expansions, including one created specifically for this game.',
@@ -111,7 +111,7 @@ export const PROJECTS = [
     title: 'Projet Alumni',
     tagline: 'Plateforme de centralisation des anciens étudiants',
     summary: 'Plateforme PHP natif pour centraliser les alumni, avec offres et événements pour départements et PREA.',
-    period: '2025',
+    period: 'Octobre 2026 - Février 2027',
     role: 'Scrum master & développeur',
     stack: ['PHP natif', 'MVC', 'JavaScript', 'PostgreSQL', 'Docker', 'Git', 'Trello'],
     context: [
@@ -156,7 +156,7 @@ export const PROJECTS = [
       tagline: 'A platform connecting former students',
       summary:
         'A native PHP platform for alumni, with job listings and events for departments and the PREA.',
-      period: '2025',
+      period: 'October 2026 - February 2027',
       role: 'Scrum Master & Developer',
       context: [
         'As part of a second-year university project in computer science, our team of six students built a website for an institutional client, the IUT. We followed an Agile process with four three-week sprints and a review at the end of each iteration.',
@@ -219,7 +219,7 @@ export const PROJECTS = [
     title: 'Code Game Jam 2026',
     tagline: 'Créer un jeu vidéo sous Godot durant une game jam',
     summary: 'Jeu vidéo sous Godot avec trois niveaux, des PNJ, de la musique et un score, créé durant la Code Game Jam 2026.',
-    period: '2026',
+    period: 'Janvier 2026',
     role: 'Développeur & game designer',
     stack: ['Godot', 'C#', 'Git'],
     context: [
@@ -246,7 +246,7 @@ export const PROJECTS = [
       tagline: 'Building a video game in Godot during a game jam',
       summary:
         'A Godot game with three levels, NPCs, music, and a scoring system, created during Code Game Jam 2026.',
-      period: '2026',
+      period: 'January 2026',
       role: 'Developer & Game Designer',
       context: [
         'Created a video game in Godot as part of a team during Code Game Jam 2026, alongside my computer science degree.',
