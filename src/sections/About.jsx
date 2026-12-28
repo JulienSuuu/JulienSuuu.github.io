@@ -15,8 +15,7 @@ export default function About() {
         <p>
           Passionné de développement depuis 2 ans. Je conçois des
           applications web et j'aime comprendre le fonctionnement des outils
-          que j'utilise. Mes projets perso, comme Dominion, sont nés de cours ou de projets universitaires
-          que j'ai ensuite continués.
+          que j'utilise.
         </p>
         <p className="teaser-link">
           <Link className="arcane-link" to="/presentation">

@@ -20,7 +20,7 @@ const JOURNEY = [
   },
 ]
 
-const INTERESTS = ['Programmation', 'Lecture', 'Voyage']
+const INTERESTS = ['Programmation', 'Lecture', 'Voyage', 'Football']
 
 export default function Presentation() {
   const [cvVariant, setCvVariant] = useState('fullstack')
@@ -48,14 +48,14 @@ export default function Presentation() {
           </p>
           <p>
             En tant qu'étudiant en seconde année de BUT Informatique, je mets
-            beaucoup d'enthousiasme et de curiosité dans le développement web,
+            beaucoup d'enthousiasme et d'entrain dans le développement web,
             la programmation orientée objet et l'apprentissage continu de
             nouveaux outils technologiques.
           </p>
           <p>
             Durant ce cursus, j'ai eu la possibilité de participer à plusieurs
             projets collaboratifs, comme le développement d'une application web
-            en PHP natif ou la création d'un jeu vidéo sous Godot durant la
+            en PHP natif, la création d'un jeu de carte, Dominion, ou la création d'un jeu vidéo sous Godot durant la
             Code Game Jam 2026.
           </p>
           <p>
@@ -101,7 +101,7 @@ export default function Presentation() {
             je veux découvrir.
           </p>
           <p>
-            C'est pour cela que l'alternance m'intéresse autant : elle me
+            C'est pour cela que l'alternance m'intéresse beaucoup : elle me
             permettra d'essayer ces deux terrains avec une équipe
             expérimentée et de choisir en connaissance de cause.
           </p>
