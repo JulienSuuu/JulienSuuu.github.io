@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="30" fill="#151024" stroke="#a78bfa" stroke-width="1.6"/>
+  <circle cx="32" cy="32" r="25.5" fill="none" stroke="rgba(167,139,250,0.4)" stroke-width="1"/>
+  <g fill="#a78bfa">
+    <rect x="30.6" y="0.6" width="2.8" height="2.8" transform="rotate(45 32 2)"/>
+    <rect x="30.6" y="60.6" width="2.8" height="2.8" transform="rotate(45 32 62)"/>
+    <rect x="0.6" y="30.6" width="2.8" height="2.8" transform="rotate(45 2 32)"/>
+    <rect x="60.6" y="30.6" width="2.8" height="2.8" transform="rotate(45 62 32)"/>
+  </g>
+  <text x="32" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="23" letter-spacing="1.5" fill="#c4b5fd">JS</text>
+  <path d="M20 47 H44" stroke="#a78bfa" stroke-width="1" opacity="0.6"/>
+</svg>

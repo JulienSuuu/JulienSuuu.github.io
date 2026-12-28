@@ -1,0 +1,119 @@
+import { Link, useParams } from 'react-router-dom'
+import ProjectCarousel from '../components/ProjectCarousel'
+import Reveal from '../components/Reveal'
+import { PROJECTS } from '../data/projects.js'
+
+export default function ProjectPage() {
+  const { slug } = useParams()
+  const index = PROJECTS.findIndex((p) => p.slug === slug)
+  const project = PROJECTS[index]
+
+  if (!project) {
+    return (
+      <section>
+        <p className="kicker">· Page introuvable ·</p>
+        <h1 className="page-title">Cette page n'existe pas</h1>
+        <p className="section-sub">
+          La page demandée n'existe pas ou a été déplacée.
+        </p>
+        <p style={{ marginTop: 30 }}>
+          <Link className="btn-rune" to="/">
+            Retour à l'accueil
+          </Link>
+        </p>
+      </section>
+    )
+  }
+
+  const next = PROJECTS[(index + 1) % PROJECTS.length]
+  const images = project.images?.length
+    ? project.images
+    : [`/projets/${project.slug}.svg`]
+
+  return (
+    <article>
+      <section>
+        <Reveal>
+          <Link className="back-link" to="/projets">
+            ← Retour aux projets
+          </Link>
+          <p className="kicker">· Projet {project.numeral} ·</p>
+          <h1 className="page-title">{project.title}</h1>
+          <p className="page-tagline">{project.tagline}</p>
+        </Reveal>
+        <Reveal className="meta-row" style={{ transitionDelay: '100ms' }}>
+          <div className="meta-item">
+            <span className="meta-label">Période</span>
+            <span className="meta-value">{project.period}</span>
+          </div>
+          <div className="meta-item">
+            <span className="meta-label">Rôle</span>
+            <span className="meta-value">{project.role}</span>
+          </div>
+          <div className="meta-item">
+            <span className="meta-label">Stack</span>
+            <span className="meta-value">{project.stack.join(' · ')}</span>
+          </div>
+        </Reveal>
+
+        <Reveal className="content-block project-visual">
+          <ProjectCarousel key={project.slug} images={images} title={project.title} />
+        </Reveal>
+
+        <Reveal className="content-block">
+          <h3>Contexte</h3>
+          {project.context.map((paragraph, i) => (
+            <p key={i}>{paragraph}</p>
+          ))}
+        </Reveal>
+
+        <Reveal className="content-block">
+          <h3>Ce que j'ai fait</h3>
+          <div className="missions-grid">
+            {project.learnings.map((item) => (
+              <article key={item.title} className="panel mission-card">
+                <h4>{item.title}</h4>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal className="content-block">
+          <h3>Bilan</h3>
+          <p>{project.outro}</p>
+        </Reveal>
+
+        <Reveal className="content-block">
+          <h3>Compétences mobilisées</h3>
+          <div className="stack-tags">
+            {project.stack.map((tech) => (
+              <span key={tech} className="stack-tag">
+                {tech}
+              </span>
+            ))}
+          </div>
+          {project.gitLink && (
+            <p className="project-page-links">
+              <a
+                className="arcane-link"
+                href={project.gitLink}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Code source ↗
+              </a>
+            </p>
+          )}
+        </Reveal>
+
+        <Reveal className="next-quest">
+          <p className="kicker">· Projet suivant ·</p>
+          <Link to={`/projet/${next.slug}`} className="next-quest-link">
+            {next.title} →
+          </Link>
+        </Reveal>
+      </section>
+    </article>
+  )
+}
