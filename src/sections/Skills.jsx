@@ -23,18 +23,45 @@ const TREES = [
   },
 ]
 
-export default function Skills() {
+export default function Skills({ language }) {
+  const isEnglish = language === 'en'
+  const trees = isEnglish
+    ? [
+        {
+          title: 'Languages',
+          description: 'Languages I use regularly.',
+          items: ['Java', 'Kotlin', 'Native PHP', 'SQL'],
+        },
+        {
+          title: 'Frameworks & Web',
+          description: 'Tools for building complete applications.',
+          items: ['Spring Boot', 'React', 'TypeScript', 'JavaScript', 'REST API'],
+        },
+        {
+          title: 'Databases',
+          description: 'Data modeling and administration.',
+          items: ['PostgreSQL', 'Oracle', 'Hibernate'],
+        },
+        {
+          title: 'Tools & Methods',
+          description: 'Everyday tools and ways of working.',
+          items: ['Docker', 'Git', 'Trello', 'PHPUnit', 'Agile / Scrum', 'Godot', 'GDScript'],
+        },
+      ]
+    : TREES
   return (
     <section id="skills">
       <Reveal>
-        <p className="kicker">· Compétences ·</p>
-        <h2>Mes compétences</h2>
+        <p className="kicker">· {isEnglish ? 'Skills' : 'Compétences'} ·</p>
+        <h2>{isEnglish ? 'My skills' : 'Mes compétences'}</h2>
         <p className="section-sub">
-          Les technologies que j'utilise régulièrement.
+          {isEnglish
+            ? 'The technologies I use regularly.'
+            : "Les technologies que j'utilise régulièrement."}
         </p>
       </Reveal>
       <div className="skills-grid">
-        {TREES.map((tree, i) => (
+        {trees.map((tree, i) => (
           <Reveal key={tree.title} className="panel skill-col" style={{ transitionDelay: `${i * 100}ms` }}>
             <h3>{tree.title}</h3>
             <p>{tree.description}</p>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
-export default function ProjectCarousel({ images, title }) {
+export default function ProjectCarousel({ images, title, language }) {
+  const isEnglish = language === 'en'
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const count = images.length
@@ -32,7 +33,7 @@ export default function ProjectCarousel({ images, title }) {
               key={src}
               className="carousel-slide"
               src={src}
-              alt={`${title}, image ${i + 1} sur ${count}`}
+              alt={`${title}, image ${i + 1} ${isEnglish ? 'of' : 'sur'} ${count}`}
             />
           ))}
         </div>
@@ -42,7 +43,7 @@ export default function ProjectCarousel({ images, title }) {
               type="button"
               className="carousel-arrow carousel-prev"
               onClick={() => go(safeIndex - 1)}
-              aria-label="Image précédente"
+              aria-label={isEnglish ? 'Previous image' : 'Image précédente'}
             >
               ‹
             </button>
@@ -50,7 +51,7 @@ export default function ProjectCarousel({ images, title }) {
               type="button"
               className="carousel-arrow carousel-next"
               onClick={() => go(safeIndex + 1)}
-              aria-label="Image suivante"
+              aria-label={isEnglish ? 'Next image' : 'Image suivante'}
             >
               ›
             </button>
@@ -65,7 +66,7 @@ export default function ProjectCarousel({ images, title }) {
               type="button"
               className={i === safeIndex ? 'active' : ''}
               onClick={() => go(i)}
-              aria-label={`Voir l'image ${i + 1}`}
+              aria-label={isEnglish ? `View image ${i + 1}` : `Voir l'image ${i + 1}`}
             >
               <img src={src} alt="" />
             </button>

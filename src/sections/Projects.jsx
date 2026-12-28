@@ -15,7 +15,23 @@ const CATEGORIES = [
   { key: 'personnel', label: 'Personnels' },
 ]
 
-export default function Projects() {
+export default function Projects({ language }) {
+  const isEnglish = language === 'en'
+  const groups = isEnglish
+    ? [
+        { key: 'universitaire', title: 'University Projects' },
+        { key: 'hackaton', title: 'Game Jam' },
+        { key: 'personnel', title: 'Personal Projects' },
+      ]
+    : GROUPS
+  const categories = isEnglish
+    ? [
+        { key: 'all', label: 'All' },
+        { key: 'universitaire', label: 'University' },
+        { key: 'hackaton', label: 'Game Jam' },
+        { key: 'personnel', label: 'Personal' },
+      ]
+    : CATEGORIES
   const [categoryFilter, setCategoryFilter] = useState('all')
   const [techFilter, setTechFilter] = useState('all')
   const allTechs = [...new Set(PROJECTS.flatMap((p) => p.stack))].sort()
@@ -25,7 +41,7 @@ export default function Projects() {
       (categoryFilter === 'all' || p.category === categoryFilter) &&
       (techFilter === 'all' || p.stack.includes(techFilter)),
   )
-  const visibleGroups = GROUPS.filter(
+  const visibleGroups = groups.filter(
     (g) =>
       (categoryFilter === 'all' || g.key === categoryFilter) &&
       (filtered.some((p) => p.category === g.key) || !hasFilters),
@@ -34,16 +50,22 @@ export default function Projects() {
   return (
     <section id="projects">
       <Reveal>
-        <p className="kicker">· Projets ·</p>
-        <h2>Mes projets</h2>
+        <p className="kicker">· {isEnglish ? 'Projects' : 'Projets'} ·</p>
+        <h2>{isEnglish ? 'My projects' : 'Mes projets'}</h2>
         <p className="section-sub">
-          Projets universitaires, hackatons et personnels. Chacun a sa propre page de détail.
+          {isEnglish
+            ? 'University, game jam, and personal projects. Each has its own details page.'
+            : 'Projets universitaires, hackatons et personnels. Chacun a sa propre page de détail.'}
         </p>
       </Reveal>
 
       <Reveal className="project-filters">
-        <div className="filter-categories" role="group" aria-label="Filtrer par catégorie">
-          {CATEGORIES.map((c) => (
+        <div
+          className="filter-categories"
+          role="group"
+          aria-label={isEnglish ? 'Filter by category' : 'Filtrer par catégorie'}
+        >
+          {categories.map((c) => (
             <button
               key={c.key}
               type="button"
@@ -58,9 +80,9 @@ export default function Projects() {
           className="filter-select"
           value={techFilter}
           onChange={(e) => setTechFilter(e.target.value)}
-          aria-label="Filtrer par technologie"
+          aria-label={isEnglish ? 'Filter by technology' : 'Filtrer par technologie'}
         >
-          <option value="all">Toutes les technos</option>
+          <option value="all">{isEnglish ? 'All technologies' : 'Toutes les technos'}</option>
           {allTechs.map((t) => (
             <option key={t} value={t}>
               {t}
@@ -77,33 +99,44 @@ export default function Projects() {
               <h3 className="project-group-title">{group.title}</h3>
             </Reveal>
             {items.length === 0 ? (
-              <p className="project-empty">Aucun projet dans cette rubrique pour le moment.</p>
+              <p className="project-empty">
+                {isEnglish
+                  ? 'There are no projects in this category yet.'
+                  : 'Aucun projet dans cette rubrique pour le moment.'}
+              </p>
             ) : (
               <div className="project-list">
-                {items.map((project, i) => (
-                  <Reveal key={project.slug} style={{ transitionDelay: `${i * 100}ms` }}>
-                    <Link to={`/projet/${project.slug}`} className="project-row project-row-link">
-                      <span className="project-index">{project.numeral}</span>
-                      <div>
-                        <h3>{project.title}</h3>
-                        <p>{project.summary}</p>
-                        <span className="project-meta">
-                          {project.stack.join(' · ')} · {project.period}
-                        </span>
-                      </div>
-                      <div className="project-links">
-                        <span className="project-open">Voir le projet →</span>
-                      </div>
-                    </Link>
-                  </Reveal>
-                ))}
+                {items.map((project, i) => {
+                  const copy = isEnglish ? project.en : project
+                  return (
+                    <Reveal key={project.slug} style={{ transitionDelay: `${i * 100}ms` }}>
+                      <Link to={`/projet/${project.slug}`} className="project-row project-row-link">
+                        <span className="project-index">{project.numeral}</span>
+                        <div>
+                          <h3>{copy.title || project.title}</h3>
+                          <p>{copy.summary}</p>
+                          <span className="project-meta">
+                            {project.stack.join(' · ')} · {copy.period}
+                          </span>
+                        </div>
+                        <div className="project-links">
+                          <span className="project-open">
+                            {isEnglish ? 'View project →' : 'Voir le projet →'}
+                          </span>
+                        </div>
+                      </Link>
+                    </Reveal>
+                  )
+                })}
               </div>
             )}
           </div>
         )
       })}
       {visibleGroups.length === 0 && (
-        <p className="project-empty">Aucun projet ne correspond aux filtres.</p>
+        <p className="project-empty">
+          {isEnglish ? 'No projects match these filters.' : 'Aucun projet ne correspond aux filtres.'}
+        </p>
       )}
     </section>
   )

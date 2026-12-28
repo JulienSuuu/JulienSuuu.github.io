@@ -22,12 +22,21 @@ const getAvailableThemes = () => {
   return themes
 }
 
+const getDefaultTheme = (availableThemes) => {
+  if (availableThemes.includes('christmas')) return 'christmas'
+  if (availableThemes.includes('halloween')) return 'halloween'
+  return 'dark'
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const availableThemes = getAvailableThemes()
+  const [language, setLanguage] = useState(() =>
+    window.localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'fr',
+  )
   const [theme, setTheme] = useState(() => {
     const savedTheme = window.localStorage.getItem('portfolio-theme')
-    return availableThemes.includes(savedTheme) ? savedTheme : 'dark'
+    return availableThemes.includes(savedTheme) ? savedTheme : getDefaultTheme(availableThemes)
   })
   const closeMenu = () => setMenuOpen(false)
   const { pathname } = useLocation()
@@ -41,6 +50,19 @@ export default function App() {
     document.documentElement.dataset.theme = theme
   }, [theme])
 
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.title = 'Julien Segura — Portfolio'
+    document
+      .querySelector('meta[name="description"]')
+      .setAttribute(
+        'content',
+        language === 'en'
+          ? 'Portfolio of Julien Segura, computer science student.'
+          : 'Portfolio de Julien Segura, étudiant en BUT Informatique.',
+      )
+  }, [language])
+
   return (
     <>
       <Suspense fallback={null}>
@@ -51,7 +73,7 @@ export default function App() {
       <nav className="nav">
         <div className="christmas-garland" aria-hidden="true" />
         <div className="nav-inner">
-          <Link to="/" className="nav-logo" aria-label="Accueil">
+          <Link to="/" className="nav-logo" aria-label={language === 'en' ? 'Home' : 'Accueil'}>
             <img
               src={theme === 'christmas' ? '/logo-christmas.svg' : '/logo.svg'}
               alt=""
@@ -62,7 +84,15 @@ export default function App() {
           <button
             type="button"
             className={`nav-burger${menuOpen ? ' open' : ''}`}
-            aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-label={
+              menuOpen
+                ? language === 'en'
+                  ? 'Close menu'
+                  : 'Fermer le menu'
+                : language === 'en'
+                  ? 'Open menu'
+                  : 'Ouvrir le menu'
+            }
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
           >
@@ -73,17 +103,17 @@ export default function App() {
           <ul className={`nav-links${menuOpen ? ' open' : ''}`}>
             <li>
               <Link to="/presentation" onClick={closeMenu} className={navClass('/presentation')}>
-                Présentation
+                {language === 'en' ? 'About' : 'Présentation'}
               </Link>
             </li>
             <li>
               <Link to="/competences" onClick={closeMenu} className={navClass('/competences')}>
-                Compétences
+                {language === 'en' ? 'Skills' : 'Compétences'}
               </Link>
             </li>
             <li>
               <Link to="/projets" onClick={closeMenu} className={navClass('/projets')}>
-                Projets
+                {language === 'en' ? 'Projects' : 'Projets'}
               </Link>
             </li>
             <li>
@@ -91,9 +121,9 @@ export default function App() {
                 Contact
               </Link>
             </li>
-            <li>
+            <li className="nav-preferences">
               <div className="theme-picker">
-                <label htmlFor="theme-select">Thème</label>
+                <label htmlFor="theme-select">{language === 'en' ? 'Theme' : 'Thème'}</label>
                 <select
                   id="theme-select"
                   value={theme}
@@ -102,13 +132,29 @@ export default function App() {
                     setTheme(event.target.value)
                   }}
                 >
-                  <option value="dark">Arcanes</option>
-                  <option value="light">Clair</option>
+                  <option value="dark">{language === 'en' ? 'Arcane' : 'Arcanes'}</option>
+                  <option value="light">{language === 'en' ? 'Light' : 'Clair'}</option>
                   <option value="arcade">Arcade</option>
                   {availableThemes.includes('halloween') && (
                     <option value="halloween">Halloween</option>
                   )}
-                  {availableThemes.includes('christmas') && <option value="christmas">Noël</option>}
+                  {availableThemes.includes('christmas') && (
+                    <option value="christmas">{language === 'en' ? 'Christmas' : 'Noël'}</option>
+                  )}
+                </select>
+              </div>
+              <div className="theme-picker">
+                <label htmlFor="language-select">{language === 'en' ? 'Language' : 'Langue'}</label>
+                <select
+                  id="language-select"
+                  value={language}
+                  onChange={(event) => {
+                    window.localStorage.setItem('portfolio-language', event.target.value)
+                    setLanguage(event.target.value)
+                  }}
+                >
+                  <option value="fr">Français</option>
+                  <option value="en">English</option>
                 </select>
               </div>
             </li>
@@ -117,19 +163,22 @@ export default function App() {
       </nav>
       <main>
         <Routes>
-          <Route path="/" element={<Home theme={theme} />} />
-          <Route path="/presentation" element={<Presentation />} />
-          <Route path="/a-propos" element={<About />} />
-          <Route path="/competences" element={<Skills />} />
-          <Route path="/projets" element={<Projects />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/projet/:slug" element={<ProjectPage />} />
-          <Route path="*" element={<Home />} />
+          <Route path="/" element={<Home theme={theme} language={language} />} />
+          <Route path="/presentation" element={<Presentation language={language} />} />
+          <Route path="/a-propos" element={<About language={language} />} />
+          <Route path="/competences" element={<Skills language={language} />} />
+          <Route path="/projets" element={<Projects language={language} />} />
+          <Route path="/contact" element={<Contact language={language} />} />
+          <Route path="/projet/:slug" element={<ProjectPage language={language} />} />
+          <Route path="*" element={<Home theme={theme} language={language} />} />
         </Routes>
       </main>
       <footer>
         <div className="footer-inner">
-          <span>ᛟ © {new Date().getFullYear()} Segura Julien</span>
+          <span>
+            ᛟ © {new Date().getFullYear()} Segura Julien ·{' '}
+            {language === 'en' ? 'Computer Science Student' : 'Étudiant en informatique'}
+          </span>
         </div>
       </footer>
     </>

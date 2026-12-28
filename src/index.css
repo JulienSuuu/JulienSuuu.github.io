@@ -327,7 +327,7 @@ a {
 .nav-inner {
   position: relative;
   z-index: 21;
-  max-width: 920px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 16px 28px;
   display: flex;
@@ -358,6 +358,12 @@ a {
   display: flex;
   gap: 30px;
   list-style: none;
+}
+
+.nav-preferences {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
 .nav-links a {
@@ -1322,8 +1328,18 @@ footer {
     padding: 16px 28px;
   }
 
-  .theme-picker {
-    padding: 14px 28px;
+  .nav-preferences {
+    padding: 14px 18px;
+    gap: 10px;
+  }
+
+  .nav-preferences .theme-picker {
+    padding: 0;
+  }
+
+  .nav-preferences .theme-picker select {
+    max-width: 100px;
+    padding: 7px 18px 7px 8px;
   }
 
   .about-grid {

@@ -3,29 +3,36 @@ import ProjectCarousel from '../components/ProjectCarousel'
 import Reveal from '../components/Reveal'
 import { PROJECTS } from '../data/projects.js'
 
-export default function ProjectPage() {
+export default function ProjectPage({ language }) {
+  const isEnglish = language === 'en'
   const { slug } = useParams()
   const index = PROJECTS.findIndex((p) => p.slug === slug)
-  const project = PROJECTS[index]
+  const projectSource = PROJECTS[index]
 
-  if (!project) {
+  if (!projectSource) {
     return (
       <section>
-        <p className="kicker">· Page introuvable ·</p>
-        <h1 className="page-title">Cette page n'existe pas</h1>
+        <p className="kicker">· {isEnglish ? 'Page not found' : 'Page introuvable'} ·</p>
+        <h1 className="page-title">
+          {isEnglish ? 'This page does not exist' : "Cette page n'existe pas"}
+        </h1>
         <p className="section-sub">
-          La page demandée n'existe pas ou a été déplacée.
+          {isEnglish
+            ? 'The requested page does not exist or has been moved.'
+            : "La page demandée n'existe pas ou a été déplacée."}
         </p>
         <p style={{ marginTop: 30 }}>
           <Link className="btn-rune" to="/">
-            Retour à l'accueil
+            {isEnglish ? 'Back to home' : "Retour à l'accueil"}
           </Link>
         </p>
       </section>
     )
   }
 
-  const next = PROJECTS[(index + 1) % PROJECTS.length]
+  const project = isEnglish ? { ...projectSource, ...projectSource.en } : projectSource
+  const nextSource = PROJECTS[(index + 1) % PROJECTS.length]
+  const next = isEnglish ? { ...nextSource, ...nextSource.en } : nextSource
   const images = project.images?.length
     ? project.images
     : [`/projets/${project.slug}.svg`]
@@ -35,19 +42,21 @@ export default function ProjectPage() {
       <section>
         <Reveal>
           <Link className="back-link" to="/projets">
-            ← Retour aux projets
+            {isEnglish ? '← Back to projects' : '← Retour aux projets'}
           </Link>
-          <p className="kicker">· Projet {project.numeral} ·</p>
+          <p className="kicker">
+            · {isEnglish ? 'Project' : 'Projet'} {project.numeral} ·
+          </p>
           <h1 className="page-title">{project.title}</h1>
           <p className="page-tagline">{project.tagline}</p>
         </Reveal>
         <Reveal className="meta-row" style={{ transitionDelay: '100ms' }}>
           <div className="meta-item">
-            <span className="meta-label">Période</span>
+            <span className="meta-label">{isEnglish ? 'Period' : 'Période'}</span>
             <span className="meta-value">{project.period}</span>
           </div>
           <div className="meta-item">
-            <span className="meta-label">Rôle</span>
+            <span className="meta-label">{isEnglish ? 'Role' : 'Rôle'}</span>
             <span className="meta-value">{project.role}</span>
           </div>
           <div className="meta-item">
@@ -57,18 +66,23 @@ export default function ProjectPage() {
         </Reveal>
 
         <Reveal className="content-block project-visual">
-          <ProjectCarousel key={project.slug} images={images} title={project.title} />
+          <ProjectCarousel
+            key={project.slug}
+            images={images}
+            title={project.title}
+            language={language}
+          />
         </Reveal>
 
         <Reveal className="content-block">
-          <h3>Contexte</h3>
+          <h3>{isEnglish ? 'Context' : 'Contexte'}</h3>
           {project.context.map((paragraph, i) => (
             <p key={i}>{paragraph}</p>
           ))}
         </Reveal>
 
         <Reveal className="content-block">
-          <h3>Ce que j'ai fait</h3>
+          <h3>{isEnglish ? 'What I built' : "Ce que j'ai fait"}</h3>
           <div className="missions-grid">
             {project.learnings.map((item) => (
               <article key={item.title} className="panel mission-card">
@@ -80,12 +94,12 @@ export default function ProjectPage() {
         </Reveal>
 
         <Reveal className="content-block">
-          <h3>Bilan</h3>
+          <h3>{isEnglish ? 'Outcome' : 'Bilan'}</h3>
           <p>{project.outro}</p>
         </Reveal>
 
         <Reveal className="content-block">
-          <h3>Compétences mobilisées</h3>
+          <h3>{isEnglish ? 'Skills used' : 'Compétences mobilisées'}</h3>
           <div className="stack-tags">
             {project.stack.map((tech) => (
               <span key={tech} className="stack-tag">
@@ -101,14 +115,14 @@ export default function ProjectPage() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Code source ↗
+                {isEnglish ? 'Source code ↗' : 'Code source ↗'}
               </a>
             </p>
           )}
         </Reveal>
 
         <Reveal className="next-quest">
-          <p className="kicker">· Projet suivant ·</p>
+          <p className="kicker">· {isEnglish ? 'Next project' : 'Projet suivant'} ·</p>
           <Link to={`/projet/${next.slug}`} className="next-quest-link">
             {next.title} →
           </Link>

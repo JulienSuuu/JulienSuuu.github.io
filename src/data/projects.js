@@ -51,6 +51,56 @@ export const PROJECTS = [
     ],
     outro:
       "Ce projet m'a permis de monter en compétences sur Kotlin et l'écosystème Spring Boot, et de mener une application complète en solo. La migration d'une base Java existante a été l'occasion de revoir ma façon d'aborder la généricité et la programmation asynchrone, et le multijoueur m'a fait découvrir les enjeux de synchronisation entre client et serveur.",
+    en: {
+      tagline: 'Single-player and multiplayer deck-building game',
+      summary:
+        'A solo and multiplayer deck-building game that grew from a university Java project, continued independently with 10 expansions, including one original set.',
+      period: '2025',
+      role: 'Solo developer',
+      context: [
+        'The game began as a university object-oriented programming project in Java, which I continued independently. Inspired by Dominion, it grew into a deck-building game built around drawing cards, discarding, and victory points, with 10 expansions, including one created specifically for this game.',
+        'I later migrated the Java codebase to Kotlin to use coroutines and improved generics, with a Spring Boot back end using PostgreSQL and Hibernate and a React and TypeScript front end. The game now supports multiplayer, allowing several players to join the same game through the server.',
+      ],
+      learnings: [
+        {
+          title: 'Card expansions',
+          description:
+            'Implemented 10 Dominion expansions, including an original one. Each expansion uses dedicated factories and rules to manage new cards and their effects.',
+        },
+        {
+          title: 'A Kotlin DSL for cards',
+          description:
+            'Created a domain-specific language to describe card effects with builders, actions, and expansion rules, making cards easier to define and maintain.',
+        },
+        {
+          title: 'Java to Kotlin migration',
+          description:
+            'Migrated an existing Java codebase to Kotlin to use coroutines and improved generics, with more flexible, type-safe APIs.',
+        },
+        {
+          title: 'Spring Boot back end',
+          description:
+            'Built a Spring Boot architecture with PostgreSQL persistence through Hibernate and versioned database migrations using Flyway.',
+        },
+        {
+          title: 'WebSocket multiplayer',
+          description:
+            'Managed clients and sessions, and synchronized game state between players over WebSocket for smooth online play.',
+        },
+        {
+          title: 'Authentication and users',
+          description:
+            'Implemented JWT authentication, user statistics, and saved themes to customize the game experience.',
+        },
+        {
+          title: 'Front end and Docker',
+          description:
+            'Built a React and TypeScript front end with Vite, connected it to the API, and containerized the application with Docker Compose.',
+        },
+      ],
+      outro:
+        'This project helped me deepen my knowledge of Kotlin and the Spring Boot ecosystem while building a complete application on my own. Migrating an existing Java codebase gave me a chance to rethink generics and asynchronous programming, while multiplayer introduced me to the challenges of synchronizing clients and servers.',
+    },
     gitLink: "https://github.com/JulienSuuu/Dominion",
   },
   {
@@ -101,6 +151,58 @@ export const PROJECTS = [
     ],
     outro:
       "Cette expérience m'a beaucoup appris sur la gestion de projet agile : animer des daily meetings et tenir un burndown demande de la rigueur et beaucoup de communication. Techniquement, j'ai approfondi PHP natif en architecture MVC et la conception d'une base centralisée pour les alumni.",
+    en: {
+      title: 'Alumni Project',
+      tagline: 'A platform connecting former students',
+      summary:
+        'A native PHP platform for alumni, with job listings and events for departments and the PREA.',
+      period: '2025',
+      role: 'Scrum Master & Developer',
+      context: [
+        'As part of a second-year university project in computer science, our team of six students built a website for an institutional client, the IUT. We followed an Agile process with four three-week sprints and a review at the end of each iteration.',
+        'The site is for former IUT students and brings together their information and career paths. Alumni can post internship, work-study, and job listings for departments and the PREA to browse; the PREA and departments can also post events.',
+        'I served as Scrum Master, running daily meetings and tracking the project charter with a burndown chart.',
+      ],
+      learnings: [
+        {
+          title: 'Pagination and filters',
+          description:
+            'Added pagination and multiple repository filters to make it easier to browse and narrow down data.',
+        },
+        {
+          title: 'Dependency injection',
+          description:
+            'Built a PHP dependency-injection container that uses reflection to inject controller dependencies and keep the code decoupled.',
+        },
+        {
+          title: 'Routing and security',
+          description:
+            'Implemented annotation-based PHP routing with role permissions and email-based two-factor authentication.',
+        },
+        {
+          title: 'SOLID principles',
+          description:
+            'Applied SOLID principles to create a maintainable, extensible architecture.',
+        },
+        {
+          title: 'Scrum Master',
+          description:
+            'Ran daily meetings and tracked the burndown for a six-person team using Git and Trello.',
+        },
+        {
+          title: 'Native PHP with MVC',
+          description:
+            'Designed a framework-free PHP application using MVC, with client-side interactions handled by JavaScript without fetch.',
+        },
+        {
+          title: 'PHPUnit testing',
+          description:
+            'Wrote PHPUnit unit tests to validate features and maintain code quality.',
+        },
+      ],
+      outro:
+        'This experience taught me a lot about Agile project management: running daily meetings and maintaining a burndown chart takes discipline and clear communication. Technically, I deepened my knowledge of native PHP with MVC and designing a centralized alumni database.',
+    },
     gitLink: "",
   },
   {
@@ -140,6 +242,36 @@ export const PROJECTS = [
     ],
     outro:
       "Cette game jam m'a permis d'explorer un terrain de développement autre que le web et de découvrir Godot et C#. C'est une piste que je garde ouverte dans ma vision de développeur back-end, web ou jeu vidéo.",
+    en: {
+      tagline: 'Building a video game in Godot during a game jam',
+      summary:
+        'A Godot game with three levels, NPCs, music, and a scoring system, created during Code Game Jam 2026.',
+      period: '2026',
+      role: 'Developer & Game Designer',
+      context: [
+        'Created a video game in Godot as part of a team during Code Game Jam 2026, alongside my computer science degree.',
+        'The game features three levels, NPCs, music, and a scoring system.',
+      ],
+      learnings: [
+        {
+          title: 'Godot and C#',
+          description:
+            'Learned the Godot engine and C# to build a complete game within the short time frame of a game jam.',
+        },
+        {
+          title: 'Levels, NPCs, music, and score',
+          description:
+            'Developed three levels, NPCs, music management, and a scoring system for the game.',
+        },
+        {
+          title: 'Teamwork',
+          description:
+            'Collaborated on a shared Git repository during the game jam, splitting tasks and integrating work incrementally.',
+        },
+      ],
+      outro:
+        'This game jam let me explore development beyond the web and discover Godot and C#. Game development remains an option as I consider a future in back-end, web, or video game development.',
+    },
     gitLink: "https://github.com/artieur262/code-game-jam-2026-duckS3",
   },
 ]
