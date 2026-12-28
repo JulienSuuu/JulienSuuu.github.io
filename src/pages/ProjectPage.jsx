@@ -65,6 +65,22 @@ export default function ProjectPage({ language }) {
           </div>
         </Reveal>
 
+        {project.progress && (
+          <Reveal className="content-block project-progress">
+            <h3>{isEnglish ? 'Project progress' : 'Avancement du projet'}</h3>
+            <div className="progress-metrics">
+              {project.progress.metrics.map((metric) => (
+                <article key={metric.label} className="panel progress-metric">
+                  <strong>{metric.value}</strong>
+                  <h4>{metric.label}</h4>
+                  <p>{metric.detail}</p>
+                </article>
+              ))}
+            </div>
+            <p className="progress-note">{project.progress.note}</p>
+          </Reveal>
+        )}
+
         <Reveal className="content-block project-visual">
           <ProjectCarousel
             key={project.slug}

@@ -20,6 +20,22 @@ export const PROJECTS = [
       "À l'origine, le projet universitaire était divisé en deux parties : le back-end, que j'ai repris ensuite pour développer ma propre version en Kotlin, puis le front-end.",
       "Cette base Java a ensuite été migrée vers Kotlin pour profiter des coroutines et d'une généricité améliorée, avec un back-end Spring Boot adossé à PostgreSQL et Hibernate, et un front-end React et TypeScript. Le jeu est aujourd'hui jouable en multijoueur : plusieurs joueurs peuvent participer à une même partie via le serveur.",
     ],
+    progress: {
+      metrics: [
+        {
+          value: '12',
+          label: 'Extensions au total',
+          detail: '10 officielles disponibles, Futaba originale et Nocturne en cours.',
+        },
+        {
+          value: '415',
+          label: 'Cartes enregistrées',
+          detail: 'Cartes du jeu de base et des extensions reliées au catalogue jouable.',
+        },
+      ],
+      note:
+        'Nocturne contient 49 cartes implémentées, mais elles ne sont pas encore reliées au catalogue jouable et ne sont donc pas incluses dans ce total.',
+    },
     learnings: [
       {
         title: 'Extensions de cartes',
@@ -63,6 +79,22 @@ export const PROJECTS = [
         'The original university project was split into two parts: a back end, which I later took forward to build my own version in Kotlin, followed by a front end.',
         'I later migrated the Java codebase to Kotlin to use coroutines and improved generics, with a Spring Boot back end using PostgreSQL and Hibernate and a React and TypeScript front end. The game now supports multiplayer, allowing several players to join the same game through the server.',
       ],
+      progress: {
+        metrics: [
+          {
+            value: '12',
+            label: 'Expansions in total',
+            detail: '10 official expansions available, the original Futaba set, and Nocturne in progress.',
+          },
+          {
+            value: '415',
+            label: 'Registered cards',
+            detail: 'Base-game and expansion cards registered in the playable catalog.',
+          },
+        ],
+        note:
+          'Nocturne has 49 card implemented, but they are not yet connected to the playable catalog and are excluded from this total.',
+      },
       learnings: [
         {
           title: 'Card expansions',
@@ -117,7 +149,7 @@ export const PROJECTS = [
     role: 'Scrum master & développeur',
     stack: ['PHP natif', 'MVC', 'JavaScript', 'PostgreSQL', 'Docker', 'Git', 'Trello'],
     context: [
-      "Dans le cadre d'un projet universitaire de deuxième année de BUT Informatique, notre équipe de 6 étudiants a développé un site pour un client institutionnel : l'IUT. C'était mon premier projet de grande ampleur mené au sein d'une équipe nombreuse. Le projet a suivi une méthode Agile, structurée en 4 sprints de 3 semaines avec des reviews à chaque itération.",
+      "Dans le cadre d'un projet universitaire de deuxième année de BUT Informatique, notre équipe de 6 étudiants a développé un site pour un client institutionnel : Le Pôle Relation Entreprises et Alternances. C'était mon premier projet de grande ampleur mené au sein d'une équipe nombreuse. Le projet a suivi une méthode Agile, structurée en 4 sprints de 3 semaines avec des reviews à chaque itération.",
       "Le site s'adresse aux anciens étudiants de l'IUT et centralise leurs données et leurs parcours. Les alumni peuvent y proposer des offres (stages, alternances, emplois) que les départements et le PREA peuvent consulter et récupérer ; le PREA ou les départements peuvent également y proposer des événements.",
       "J'y ai tenu le rôle de scrum master : animation des daily meetings et suivi de la charte avec graphe burndown.",
     ],
@@ -157,12 +189,12 @@ export const PROJECTS = [
       title: 'Alumni Project',
       tagline: 'A platform connecting former students',
       summary:
-        'A native PHP platform for alumni, with job listings and events for departments and the PREA.',
+        'A native PHP platform for alumni, with job listings and events for academic departments and the Employer Relations and Work-Study Office (PREA).',
       period: 'October 2026 - February 2027',
       role: 'Scrum Master & Developer',
       context: [
-        'As part of a second-year university project in computer science, our team of six students built a website for an institutional client, the IUT. It was my first major project in a large team. We followed an Agile process with four three-week sprints and a review at the end of each iteration.',
-        'The site is for former IUT students and brings together their information and career paths. Alumni can post internship, work-study, and job listings for departments and the PREA to browse; the PREA and departments can also post events.',
+        'As part of a second-year university project in computer science, our team of six students built a website for an institutional client, the Employer Relations and Work-Study Office. It was my first major project in a large team. We followed an Agile process with four three-week sprints and a review at the end of each iteration.',
+        'The site is for former IUT students and brings together their information and career paths. Alumni can post internship, work-study, and job listings for academic departments and the PREA to browse; both can also post events.',
         'I served as Scrum Master, running daily meetings and tracking the project charter with a burndown chart.',
       ],
       learnings: [

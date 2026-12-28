@@ -994,6 +994,52 @@ footer {
   margin-bottom: 0;
 }
 
+.progress-intro {
+  margin-bottom: 20px;
+}
+
+.progress-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.progress-metric {
+  padding: 22px;
+  text-align: center;
+  border-color: var(--arcane-line);
+}
+
+.progress-metric strong {
+  display: block;
+  color: var(--arcane-bright);
+  font-family: var(--display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+}
+
+.progress-metric h4 {
+  margin: 8px 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.progress-metric p,
+.progress-note {
+  color: var(--dim);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.progress-note {
+  margin-top: 16px;
+}
+
 .interests-list {
   gap: 10px;
   margin-top: 18px;
