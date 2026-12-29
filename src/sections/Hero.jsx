@@ -8,7 +8,13 @@ export default function Hero({ theme, language }) {
       <Reveal>
         <img
           className="hero-emblem"
-          src={theme === 'christmas' ? '/logo-christmas.svg' : '/logo.svg'}
+          src={
+            theme === 'christmas'
+              ? '/logo-christmas.svg'
+              : theme === 'halloween'
+                ? '/logo-halloween.svg'
+                : '/logo.svg'
+          }
           alt={isEnglish ? 'Portfolio emblem' : 'Emblème du portfolio'}
           width="72"
           height="72"

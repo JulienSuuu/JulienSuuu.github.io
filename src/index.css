@@ -1040,6 +1040,109 @@ footer {
   margin-top: 16px;
 }
 
+.halloween-bats {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.halloween-bat {
+  position: absolute;
+  top: var(--flight-top);
+  left: 0;
+  width: var(--bat-size);
+  height: auto;
+  color: #f27c22;
+  opacity: var(--bat-opacity);
+  filter: drop-shadow(0 0 8px rgba(242, 124, 34, 0.4));
+  animation: halloween-bat-flight var(--flight-duration) linear var(--flight-delay) infinite;
+}
+
+.bat-wing {
+  transform-box: fill-box;
+  animation: halloween-bat-flap 0.32s ease-in-out infinite alternate;
+}
+
+.bat-wing-left {
+  transform-origin: 100% 45%;
+}
+
+.bat-wing-right {
+  transform-origin: 0 45%;
+}
+
+@keyframes halloween-bat-flight {
+  from {
+    transform: translateX(-12vw) translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateX(50vw) translateY(-24px) rotate(3deg);
+  }
+  to {
+    transform: translateX(112vw) translateY(0) rotate(-4deg);
+  }
+}
+
+@keyframes halloween-bat-flap {
+  from {
+    transform: rotate(18deg);
+  }
+  to {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes halloween-ghost-rise {
+  0% {
+    bottom: -12vh;
+    opacity: 0;
+    transform: translateX(0) rotate(-5deg);
+  }
+  8% {
+    opacity: var(--ghost-opacity);
+  }
+  32% {
+    bottom: 112vh;
+    opacity: var(--ghost-opacity);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translateX(28px) rotate(6deg);
+  }
+}
+
+.halloween-ghost {
+  position: absolute;
+  bottom: -12vh;
+  left: var(--ghost-left);
+  z-index: 0;
+  width: var(--ghost-size);
+  color: #f7eaff;
+  filter: drop-shadow(0 0 8px rgb(232 188 255 / 45%));
+  animation: halloween-ghost-rise var(--ghost-duration) linear var(--ghost-delay) infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halloween-bat {
+    animation: none;
+    left: auto;
+    right: 4vw;
+    opacity: 0.25;
+  }
+
+  .bat-wing {
+    animation: none;
+  }
+
+  .halloween-ghost {
+    display: none;
+  }
+}
+
 .interests-list {
   gap: 10px;
   margin-top: 18px;

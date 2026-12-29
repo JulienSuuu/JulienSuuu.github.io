@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="30" fill="#17101d" stroke="#f27c22" stroke-width="1.8"/>
+  <circle cx="32" cy="32" r="25.5" fill="none" stroke="#f27c22" stroke-opacity=".48" stroke-width="1"/>
+  <g fill="#f27c22">
+    <rect x="30.6" y="0.6" width="2.8" height="2.8" transform="rotate(45 32 2)"/>
+    <rect x="30.6" y="60.6" width="2.8" height="2.8" transform="rotate(45 32 62)"/>
+    <rect x="0.6" y="30.6" width="2.8" height="2.8" transform="rotate(45 2 32)"/>
+    <rect x="60.6" y="30.6" width="2.8" height="2.8" transform="rotate(45 62 32)"/>
+  </g>
+  <text x="32" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="23" letter-spacing="1.5" fill="#ffb05c">JS</text>
+  <path d="M20 48 H44" stroke="#f27c22" stroke-width="1" opacity=".8"/>
+  <g transform="translate(32 23) rotate(-7)">
+    <path d="M-13 1C-5-7 0-15 2-24 6-18 10-17 13-19c-1 4-4 6-8 6 1 5 4 10 10 14-8 3-20 3-29 0Z" fill="#24162b" stroke="#f27c22" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M-7-5C-1-3 6-3 11-2" fill="none" stroke="#f27c22" stroke-width="3"/>
+    <path d="M-15 1C-7-2 8-2 16 1l-1 4C7 3-7 3-14 5Z" fill="#f27c22" stroke="#ffd08b" stroke-width="1.2"/>
+    <path d="M2-5 6-5 6-1 2-1Z" fill="none" stroke="#ffd08b" stroke-width="1"/>
+  </g>
+</svg>

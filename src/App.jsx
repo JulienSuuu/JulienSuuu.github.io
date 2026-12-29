@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import ScrollManager from './components/ScrollManager'
 import ScrollProgress from './components/ScrollProgress'
+import HalloweenBats from './components/HalloweenBats'
 import Home from './pages/Home.jsx'
 import Presentation from './pages/Presentation.jsx'
 import ProjectPage from './pages/ProjectPage.jsx'
@@ -16,7 +17,7 @@ const getAvailableThemes = () => {
   const month = new Date().getMonth()
   const themes = ['dark', 'light', 'arcade']
 
-  if (month === 9) themes.push('halloween')
+  if(month === 9) themes.push('halloween')
   if (month === 11) themes.push('christmas')
 
   return themes
@@ -68,6 +69,7 @@ export default function App() {
       <Suspense fallback={null}>
         <FantasyScene showCards={isDominionPage} theme={theme} />
       </Suspense>
+      {theme === 'halloween' && <HalloweenBats />}
       <ScrollProgress />
       <ScrollManager />
       <nav className="nav">
@@ -75,7 +77,13 @@ export default function App() {
         <div className="nav-inner">
           <Link to="/" className="nav-logo" aria-label={language === 'en' ? 'Home' : 'Accueil'}>
             <img
-              src={theme === 'christmas' ? '/logo-christmas.svg' : '/logo.svg'}
+              src={
+                theme === 'christmas'
+                  ? '/logo-christmas.svg'
+                  : theme === 'halloween'
+                    ? '/logo-halloween.svg'
+                    : '/logo.svg'
+              }
               alt=""
               width="34"
               height="34"
