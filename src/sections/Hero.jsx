@@ -36,12 +36,12 @@ export default function Hero({ theme, language }) {
           {isEnglish
             ? 'Computer science student, I enjoy building polished web applications and exploring video game development.'
             : "Étudiant en BUT Informatique, j'essaye au maximum de concevoir des applications web soignées et je m'intéresse au développement de jeux vidéo."}
-          <p>
-            {isEnglish
-              ? "I'm looking for an internship starting in April 2027 or a work-study placement for the rest of my degree."
-              : 'Je cherche un stage dès avril 2027 ou une alternance pour la suite du BUT.'}
-          </p>
         </em>
+          <em>
+              {isEnglish
+                  ? " I'm looking for an internship starting in April 2027 or a work-study placement for the rest of my degree."
+                  : ' Je cherche un stage dès avril 2027 ou une alternance pour la suite du BUT.'}
+          </em>
       </Reveal>
       <Reveal className="hero-actions" style={{ transitionDelay: '340ms' }}>
         <a
